@@ -27,9 +27,9 @@
 
 [+] active-directory-purple-team-lab  -> AD attacks (Kerberoasting, PtH) + custom Wazuh detection rules
 [+] wazuh-siem-fundamentals           -> home SOC lab: SIEM deployment, scan & brute-force detection
-[+] mitre-attack-detection-coverage   -> [IN PROGRESS] 20+ detection rules mapped to MITRE ATT&CK
+[+] mitre-attack-detection-coverage  -> [RELEASED v1.4] 8 validated + 5 AD-lab + 2 engineered techniques (15 total), 14 custom rules, 8 Sigma, live coverage map
 
 > ./current_status.sh
 
-[+] Building:  MITRE ATT&CK detection coverage map for Wazuh
-[+] Learning:  Sigma rules, threat hunting methodology
+[+] Shipped: MITRE ATT&CK coverage v1.4 (8 validated / 5 AD-lab / 2 engineered), live map on GitHub Pages
+[+] Next: expanding coverage past the lab telemetry gap
