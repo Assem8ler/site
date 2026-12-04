@@ -1,397 +1,724 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Assem8ler | Cybersecurity Analyst</title>
-    <meta name="description" content="Cybersecurity Analyst specializing in SOC operations, Detection Engineering, and Purple Team methodologies">
-    
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        
-        :root {
-            --primary-color: #667eea;
-            --secondary-color: #764ba2;
-            --text-dark: #2d3748;
-            --text-light: #718096;
-            --bg-light: #f7fafc;
-            --white: #ffffff;
-        }
-        
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-            line-height: 1.6;
-            color: var(--text-dark);
-            background: var(--bg-light);
-        }
-        
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 20px;
-        }
-        
-        /* Hero Section */
-        .hero {
-            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
-            color: var(--white);
-            padding: 100px 20px;
-            text-align: center;
-            border-radius: 15px;
-            margin-bottom: 40px;
-            box-shadow: 0 10px 40px rgba(102, 126, 234, 0.3);
-        }
-        
-        .hero h1 {
-            font-size: 3.5em;
-            margin-bottom: 15px;
-            font-weight: 800;
-        }
-        
-        .hero .tagline {
-            font-size: 1.5em;
-            opacity: 0.95;
-            margin-bottom: 25px;
-        }
-        
-        .hero .cta-buttons {
-            display: flex;
-            gap: 15px;
-            justify-content: center;
-            margin-top: 30px;
-            flex-wrap: wrap;
-        }
-        
-        .btn {
-            padding: 14px 32px;
-            border-radius: 8px;
-            text-decoration: none;
-            font-weight: 600;
-            transition: all 0.3s ease;
-            display: inline-block;
-        }
-        
-        .btn-primary {
-            background: var(--white);
-            color: var(--primary-color);
-        }
-        
-        .btn-primary:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
-        }
-        
-        .btn-secondary {
-            background: transparent;
-            color: var(--white);
-            border: 2px solid var(--white);
-        }
-        
-        .btn-secondary:hover {
-            background: var(--white);
-            color: var(--primary-color);
-        }
-        
-        /* Sections */
-        .section {
-            background: var(--white);
-            padding: 50px;
-            margin-bottom: 30px;
-            border-radius: 15px;
-            box-shadow: 0 2px 15px rgba(0,0,0,0.08);
-        }
-        
-        .section h2 {
-            color: var(--primary-color);
-            margin-bottom: 25px;
-            font-size: 2.2em;
-            font-weight: 700;
-        }
-        
-        .section p {
-            margin-bottom: 15px;
-            color: var(--text-light);
-            font-size: 1.1em;
-        }
-        
-        /* Skills Grid */
-        .skills-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 25px;
-            margin-top: 30px;
-        }
-        
-        .skill-card {
-            background: var(--bg-light);
-            padding: 30px;
-            border-radius: 12px;
-            text-align: center;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-        
-        .skill-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.2);
-        }
-        
-        .skill-card .icon {
-            font-size: 3em;
-            margin-bottom: 15px;
-        }
-        
-        .skill-card h3 {
-            color: var(--primary-color);
-            margin-bottom: 10px;
-            font-size: 1.3em;
-        }
-        
-        .skill-card p {
-            color: var(--text-light);
-            font-size: 0.95em;
-        }
-        
-        /* Project Cards */
-        .project-card {
-            background: var(--bg-light);
-            padding: 30px;
-            margin-bottom: 25px;
-            border-radius: 12px;
-            border-left: 5px solid var(--primary-color);
-            transition: all 0.3s ease;
-        }
-        
-        .project-card:hover {
-            transform: translateX(5px);
-            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.15);
-        }
-        
-        .project-card h3 {
-            color: var(--primary-color);
-            margin-bottom: 12px;
-            font-size: 1.4em;
-        }
-        
-        .project-card .tech-stack {
-            display: flex;
-            gap: 10px;
-            flex-wrap: wrap;
-            margin: 15px 0;
-        }
-        
-        .tech-tag {
-            background: var(--primary-color);
-            color: var(--white);
-            padding: 5px 12px;
-            border-radius: 15px;
-            font-size: 0.85em;
-            font-weight: 600;
-        }
-        
-        .project-link {
-            display: inline-block;
-            margin-top: 15px;
-            color: var(--primary-color);
-            text-decoration: none;
-            font-weight: 600;
-        }
-        
-        .project-link:hover {
-            text-decoration: underline;
-        }
-        
-        /* Contact Section */
-        .contact-links {
-            display: flex;
-            gap: 20px;
-            justify-content: center;
-            margin-top: 30px;
-            flex-wrap: wrap;
-        }
-        
-        .contact-links a {
-            padding: 14px 28px;
-            background: var(--primary-color);
-            color: var(--white);
-            text-decoration: none;
-            border-radius: 8px;
-            font-weight: 600;
-            transition: all 0.3s ease;
-        }
-        
-        .contact-links a:hover {
-            background: var(--secondary-color);
-            transform: translateY(-2px);
-        }
-        
-        /* Footer */
-        footer {
-            text-align: center;
-            padding: 30px;
-            color: var(--text-light);
-            font-size: 0.9em;
-        }
-        
-        /* Responsive */
-        @media (max-width: 768px) {
-            .hero h1 {
-                font-size: 2.5em;
-            }
-            
-            .hero .tagline {
-                font-size: 1.2em;
-            }
-            
-            .section {
-                padding: 30px 20px;
-            }
-            
-            .skills-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Assem8ler — SOC Analyst &amp; Detection Engineering</title>
+<meta name="description" content="Nikita Gorbonos (Assem8ler) — SOC Analyst / Detection Engineer. MITRE ATT&CK detection coverage for Wazuh SIEM: 8 validated techniques, 5 AD purple-team detections, 2 engineered rules with documented telemetry gaps, 8 Sigma twins, 5 releases.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#060b14; --surface:#0c1424; --surface2:#121c30; --overlay:#182642;
+  --line:#22334f; --line2:#2e4368;
+  --text:#eaf2fc; --muted:#9db1d0; --dim:#6d82a3;
+  --cyan:#22d3ee; --cyan-hi:#8be9f8;
+  --val:#31a354; --val-hi:#7ce8a4;
+  --lab:#a1d99b; --lab-hi:#d6f5c9;
+  --amber:#f5a524; --amber-hi:#ffd58a;
+  --red:#ef4444; --blue:#3b82f6; --magenta:#e879f9; --violet:#7e22ce;
+  --glow:.6; --gap:10px; --pad:14px;
+  --nav:64px; --rail:280px;
+  --disp:"Chakra Petch",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+  --body:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav) + 14px)}
+body{background:var(--ink);color:var(--text);font:15px/1.6 var(--body);min-height:100vh;overflow-x:hidden}
+::selection{background:var(--cyan);color:#04222b}
+*{scrollbar-width:thin;scrollbar-color:var(--line2) var(--surface)}
+*::-webkit-scrollbar{width:10px;height:10px}
+*::-webkit-scrollbar-track{background:var(--surface)}
+*::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--line2),#1b2a44);border-radius:6px;border:2px solid var(--surface)}
+*::-webkit-scrollbar-thumb:hover{background:var(--cyan)}
+*::-webkit-scrollbar-corner{background:var(--surface)}
+a{color:var(--cyan);text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+img,svg{display:block;max-width:100%}
+.mono{font-family:var(--mono)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+
+/* ---------- layered background ---------- */
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.bg-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(34,211,238,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(34,211,238,.05) 1px,transparent 1px);background-size:46px 46px;mask-image:radial-gradient(ellipse 90% 70% at 50% 0%,#000 30%,transparent 78%)}
+.bg-aurora{position:absolute;width:62vw;height:62vw;border-radius:50%;filter:blur(95px);opacity:calc(.17*var(--glow))}
+.bg-a{background:radial-gradient(circle,#0e7490,transparent 65%);top:-26vw;left:-16vw;animation:drift 26s ease-in-out infinite alternate}
+.bg-b{background:radial-gradient(circle,#15803d,transparent 65%);bottom:-32vw;right:-18vw;animation:drift 32s ease-in-out infinite alternate-reverse}
+.bg-c{background:radial-gradient(circle,var(--violet),transparent 65%);top:32%;left:44%;width:36vw;height:36vw;opacity:calc(.09*var(--glow));animation:drift 40s ease-in-out infinite alternate}
+@keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(6vw,4vh) scale(1.14)}}
+.bg-grain{position:absolute;inset:0;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+#sparks{position:absolute;inset:0;width:100%;height:100%}
+
+/* ---------- nav ---------- */
+.nav{position:fixed;top:0;left:0;right:0;height:var(--nav);z-index:60;display:flex;align-items:center;gap:18px;padding:0 22px;background:rgba(6,11,20,.86);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:11px;min-width:0}
+.brand svg{filter:drop-shadow(0 0 6px rgba(34,211,238,.7))}
+.brand b{font:700 16px var(--disp);letter-spacing:.6px;white-space:nowrap}
+.brand b em{font-style:normal;color:var(--cyan)}
+.brand small{font:500 10px var(--mono);color:var(--dim);letter-spacing:1.6px;text-transform:uppercase;white-space:nowrap}
+.nav-links{display:flex;gap:4px;margin-left:auto}
+.nav-links a{padding:8px 12px;border-radius:8px;font:600 12.5px var(--disp);letter-spacing:.4px;color:var(--muted);transition:.18s;white-space:nowrap}
+.nav-links a:hover{color:var(--cyan-hi);background:rgba(34,211,238,.08)}
+.nav-links a.on{color:var(--cyan);background:rgba(34,211,238,.12);box-shadow:inset 0 -2px 0 var(--cyan)}
+.nav-cta{display:flex;gap:8px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border-radius:9px;border:1px solid var(--line2);background:var(--surface2);color:var(--text);font:600 12.5px var(--disp);letter-spacing:.4px;transition:.18s;white-space:nowrap}
+.btn:hover{border-color:var(--cyan);color:var(--cyan);box-shadow:0 0 14px rgba(34,211,238,.3);transform:translateY(-1px)}
+.btn.primary{background:linear-gradient(135deg,#0e7490,#15803d);border-color:transparent;color:#eafff5}
+.btn.primary:hover{color:#fff;box-shadow:0 0 18px rgba(49,163,84,.5)}
+.btn.amber{border-color:rgba(245,165,36,.5);color:var(--amber-hi)}
+.btn.amber:hover{border-color:var(--amber);color:var(--amber);box-shadow:0 0 14px rgba(245,165,36,.3)}
+.burger{display:none;margin-left:auto;width:40px;height:40px;border-radius:9px;border:1px solid var(--line2);background:var(--surface2);align-items:center;justify-content:center}
+.burger span{display:block;width:18px;height:2px;background:var(--cyan);position:relative}
+.burger span::before,.burger span::after{content:"";position:absolute;left:0;width:18px;height:2px;background:var(--cyan)}
+.burger span::before{top:-6px}.burger span::after{top:6px}
+.mobile{position:fixed;top:var(--nav);left:0;right:0;z-index:59;background:rgba(6,11,20,.97);border-bottom:1px solid var(--line);padding:14px 22px;display:none;flex-direction:column;gap:6px}
+.mobile.on{display:flex}
+.mobile a{padding:11px 12px;border-radius:9px;font:600 14px var(--disp);color:var(--muted)}
+.mobile a.on{color:var(--cyan);background:rgba(34,211,238,.1)}
+
+/* ---------- hero ---------- */
+.hero{padding:calc(var(--nav) + 64px) 0 70px;position:relative}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
+.kicker{display:inline-flex;align-items:center;gap:9px;font:600 11px var(--mono);letter-spacing:2px;text-transform:uppercase;color:var(--cyan);border:1px solid rgba(34,211,238,.35);background:rgba(34,211,238,.07);padding:6px 12px;border-radius:999px}
+.kicker i{width:7px;height:7px;border-radius:50%;background:var(--val-hi);box-shadow:0 0 9px var(--val-hi);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+.hero h1{font:700 clamp(34px,5vw,58px)/1.08 var(--disp);letter-spacing:-.5px;margin:20px 0 16px}
+.hero h1 .g{background:linear-gradient(100deg,var(--cyan) 0%,var(--val-hi) 45%,var(--magenta) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lede{color:var(--muted);font-size:16px;max-width:56ch}
+.hero p.lede b{color:var(--text)}
+.statrow{display:flex;flex-wrap:wrap;gap:9px;margin:24px 0}
+.stat{display:flex;align-items:baseline;gap:8px;padding:9px 14px;border-radius:11px;border:1px solid var(--line2);background:linear-gradient(160deg,var(--surface2),var(--surface));transition:.18s}
+.stat:hover{transform:translateY(-2px);border-color:var(--line2);box-shadow:0 8px 22px rgba(0,0,0,.4)}
+.stat b{font:700 21px var(--disp)}
+.stat span{font:500 10.5px var(--mono);letter-spacing:1.2px;text-transform:uppercase;color:var(--dim)}
+.stat.v b{color:var(--val-hi)}.stat.l b{color:var(--lab-hi)}.stat.e b{color:var(--amber-hi)}.stat.s b{color:var(--cyan-hi)}.stat.r b{color:var(--magenta)}
+.hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+/* terminal card */
+.term{border:1px solid var(--line2);border-radius:14px;background:linear-gradient(180deg,rgba(18,28,48,.94),rgba(12,20,36,.94));box-shadow:0 24px 60px rgba(0,0,0,.5),0 0 calc(30px*var(--glow)) rgba(34,211,238,.12);overflow:hidden}
+.term-bar{display:flex;align-items:center;gap:8px;padding:11px 14px;border-bottom:1px solid var(--line);background:rgba(24,38,66,.6)}
+.term-bar i{width:11px;height:11px;border-radius:50%}
+.term-bar i:nth-child(1){background:var(--red)}.term-bar i:nth-child(2){background:var(--amber)}.term-bar i:nth-child(3){background:var(--val)}
+.term-bar span{margin-left:8px;font:500 11px var(--mono);color:var(--dim);letter-spacing:1px}
+.term-body{padding:18px 18px 20px;font:400 12.5px/1.85 var(--mono);color:var(--muted);min-height:308px}
+.term-body .p{color:var(--cyan)}
+.term-body .k{color:var(--val-hi)}
+.term-body .w{color:var(--amber-hi)}
+.term-body .cmd{color:var(--text)}
+.cursor{display:inline-block;width:8px;height:14px;background:var(--cyan);vertical-align:-2px;animation:pulse 1s steps(2) infinite}
+
+/* ---------- sections ---------- */
+section{padding:78px 0;position:relative}
+.sec-head{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:10px}
+.sec-head .no{font:600 12px var(--mono);color:var(--cyan);letter-spacing:2px}
+.sec-head h2{font:700 clamp(24px,3.2vw,36px) var(--disp);letter-spacing:-.3px}
+.sec-sub{color:var(--muted);max-width:78ch;margin-bottom:34px}
+.sec-sub b{color:var(--text)}
+#coverage{background:radial-gradient(ellipse 60% 40% at 20% 0%,rgba(49,163,84,.07),transparent 70%)}
+#projects{background:radial-gradient(ellipse 60% 40% at 80% 0%,rgba(126,34,206,.08),transparent 70%)}
+#method{background:radial-gradient(ellipse 60% 40% at 30% 0%,rgba(245,165,36,.06),transparent 70%)}
+#journey{background:radial-gradient(ellipse 60% 40% at 70% 0%,rgba(59,130,246,.07),transparent 70%)}
+#contact{background:radial-gradient(ellipse 70% 50% at 50% 100%,rgba(34,211,238,.08),transparent 70%)}
+
+/* ---------- coverage ---------- */
+.cov{display:grid;grid-template-columns:var(--rail) 1fr;gap:26px;align-items:start}
+.rail{position:sticky;top:calc(var(--nav) + 16px);border:1px solid var(--line);border-radius:14px;background:linear-gradient(180deg,rgba(14,22,38,.94),rgba(7,13,24,.94));padding:16px;max-height:calc(100vh - var(--nav) - 32px);overflow-y:auto}
+.rail h3{font:600 10.5px var(--mono);letter-spacing:2px;text-transform:uppercase;color:var(--cyan);margin:16px 0 9px;display:flex;align-items:center;gap:8px}
+.rail h3:first-child{margin-top:0}
+.rail h3::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line2),transparent)}
+.rail input[type=search],.rail select{width:100%;padding:8px 10px;border-radius:8px;border:1px solid var(--line2);background:var(--surface2);color:var(--text);font:400 12.5px var(--mono);outline:none;transition:.15s}
+.rail input[type=search]:focus,.rail select:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(34,211,238,.16)}
+.ctl{margin-bottom:11px}
+.ctl label{display:flex;justify-content:space-between;font:500 11.5px var(--body);color:var(--muted);margin-bottom:5px}
+.ctl label output{color:var(--cyan);font:600 11px var(--mono)}
+input[type=range]{width:100%;appearance:none;height:6px;border-radius:3px;background:linear-gradient(90deg,var(--cyan),var(--val));outline:none;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:15px;height:15px;border-radius:50%;background:var(--text);border:3px solid var(--cyan);box-shadow:0 0 8px rgba(34,211,238,.6);cursor:grab}
+input[type=range]::-moz-range-thumb{width:15px;height:15px;border-radius:50%;background:var(--text);border:3px solid var(--cyan);cursor:grab}
+.fcheck{display:flex;align-items:center;gap:9px;padding:7px 10px;border-radius:8px;border:1px solid var(--line);background:var(--surface2);cursor:pointer;font:500 12px var(--body);color:var(--muted);margin-bottom:6px;transition:.15s}
+.fcheck:hover{border-color:var(--line2);color:var(--text)}
+.fcheck input{accent-color:var(--cyan);width:14px;height:14px;cursor:pointer}
+.fcheck i{width:10px;height:10px;border-radius:3px;flex:0 0 auto}
+.switchrow{display:flex;align-items:center;justify-content:space-between;padding:6px 0;font:500 12px var(--body);color:var(--muted)}
+.switch{position:relative;width:36px;height:19px;flex:0 0 auto}
+.switch input{opacity:0;width:0;height:0}
+.switch span{position:absolute;inset:0;border-radius:999px;background:var(--line);transition:.2s;cursor:pointer}
+.switch span::before{content:"";position:absolute;width:13px;height:13px;border-radius:50%;left:3px;top:3px;background:var(--dim);transition:.2s}
+.switch input:checked+span{background:linear-gradient(90deg,#0e7490,#31a354)}
+.switch input:checked+span::before{transform:translateX(17px);background:#eafff5;box-shadow:0 0 8px rgba(124,232,164,.8)}
+.rail .btn{width:100%;justify-content:center;margin-top:4px}
+.cov-stage{min-width:0}
+.cov-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.cov-top .count{font:500 12px var(--mono);color:var(--muted)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;align-items:center;padding:10px 14px;border:1px solid var(--line);border-radius:11px;background:rgba(14,22,38,.7);font:500 11.5px var(--body);color:var(--muted);margin-bottom:14px}
+.legend .li{display:flex;align-items:center;gap:7px}
+.legend .sw{width:13px;height:13px;border-radius:4px;border:1px solid}
+.legend .sw.v{background:rgba(49,163,84,.35);border-color:var(--val)}
+.legend .sw.l{background:rgba(161,217,155,.25);border-color:var(--lab)}
+.legend .sw.e{background:transparent;border:1px dashed var(--amber)}
+.matrix-wrap{overflow-x:auto;padding-bottom:8px}
+.matrix{display:grid;gap:var(--gap);align-items:start;grid-auto-flow:column;grid-auto-columns:216px}
+.col{background:rgba(14,22,38,.6);border:1px solid var(--line);border-radius:12px;padding:9px;min-width:0}
+.col-h{font:700 10.5px var(--disp);letter-spacing:1.2px;text-transform:uppercase;color:var(--cyan);padding:5px 6px 9px;border-bottom:1px solid var(--line);margin-bottom:9px;display:flex;justify-content:space-between;gap:6px}
+.col-h b{color:var(--dim);font-weight:600}
+.cell{display:block;width:100%;text-align:left;border-radius:9px;padding:var(--pad);margin-bottom:var(--gap);border:1px solid;background:var(--surface2);color:var(--text);transition:transform .16s,box-shadow .16s;position:relative}
+.cell:last-child{margin-bottom:0}
+.cell:hover{transform:translateY(-2px);z-index:2}
+.cell .row1{display:flex;align-items:center;gap:7px;margin-bottom:4px}
+.cell .glyph{font:900 11px var(--mono)}
+.cell .tid{font:600 10.5px var(--mono);letter-spacing:.4px}
+.cell .tname{font:600 12px/1.35 var(--body);display:block}
+.cell .trules{display:block;margin-top:5px;font:400 10px var(--mono);color:var(--muted)}
+.cell .bar{height:3px;border-radius:2px;margin-top:7px;background:rgba(255,255,255,.08);overflow:hidden}
+.cell .bar i{display:block;height:100%}
+.cell.validated{border-color:rgba(49,163,84,.75);background:linear-gradient(160deg,rgba(49,163,84,.2),rgba(14,22,38,.9));box-shadow:0 0 calc(14px*var(--glow)) rgba(49,163,84,calc(.35*var(--glow)))}
+.cell.validated .glyph,.cell.validated .tid{color:var(--val-hi)}
+.cell.validated .bar i{background:var(--val-hi)}
+.cell.lab{border-color:rgba(161,217,155,.6);background:linear-gradient(160deg,rgba(161,217,155,.14),rgba(14,22,38,.9));box-shadow:0 0 calc(12px*var(--glow)) rgba(161,217,155,calc(.25*var(--glow)))}
+.cell.lab .glyph,.cell.lab .tid{color:var(--lab-hi)}
+.cell.lab .bar i{background:var(--lab)}
+.cell.engineered{border-style:dashed;border-color:rgba(245,165,36,.7);background:rgba(19,30,51,.7)}
+.cell.engineered .glyph,.cell.engineered .tid{color:var(--amber-hi)}
+.cell.engineered .bar i{background:var(--amber)}
+.cell.engineered::after{content:"ENG";position:absolute;top:6px;right:8px;font:800 8px var(--mono);letter-spacing:1px;color:var(--amber)}
+.listview{display:flex;flex-direction:column;gap:8px}
+.lrow{display:grid;grid-template-columns:104px 1fr 120px 130px;gap:14px;align-items:center;padding:12px 16px;border-radius:10px;border:1px solid var(--line);background:var(--surface2);cursor:pointer;transition:.15s;text-align:left;width:100%}
+.lrow:hover{border-color:var(--cyan);transform:translateX(4px)}
+.lrow .tid{font:700 12.5px var(--mono)}
+.lrow .nm{font:600 13px var(--body)}
+.lrow .st{font:800 10px var(--mono);letter-spacing:1px;text-transform:uppercase}
+.lrow .rl{font:400 11px var(--mono);color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.empty{padding:26px;text-align:center;color:var(--dim);font:500 12.5px var(--mono);border:1px dashed var(--line);border-radius:10px}
+/* drawer */
+.scrim{position:fixed;inset:0;background:rgba(4,8,16,.66);backdrop-filter:blur(3px);z-index:80;opacity:0;transition:.25s;pointer-events:none}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(430px,94vw);z-index:90;overflow-y:auto;background:linear-gradient(180deg,var(--overlay),var(--surface));border-left:1px solid var(--line2);padding:24px;transform:translateX(102%);transition:transform .3s cubic-bezier(.2,.8,.2,1);box-shadow:-20px 0 60px rgba(0,0,0,.5)}
+.drawer.on{transform:none}
+.drawer .x{position:absolute;top:14px;right:14px;width:34px;height:34px;border-radius:9px;border:1px solid var(--line2);background:var(--surface2);color:var(--muted);font-size:15px;transition:.15s}
+.drawer .x:hover{color:var(--red);border-color:var(--red)}
+.drawer .did{font:600 12.5px var(--mono);color:var(--cyan)}
+.drawer h3{font:700 20px/1.3 var(--disp);margin:6px 0 12px}
+.drawer .badge{display:inline-flex;align-items:center;gap:7px;padding:5px 12px;border-radius:999px;font:800 10px var(--mono);letter-spacing:1px;text-transform:uppercase;border:1px solid;margin-bottom:14px}
+.drawer .kv{display:grid;grid-template-columns:92px 1fr;gap:6px 12px;font:400 12.5px var(--body);margin-bottom:14px}
+.drawer .kv dt{color:var(--dim);text-transform:uppercase;font:600 9.5px var(--mono);letter-spacing:1px;padding-top:2px}
+.drawer .cmt{font:400 12.5px/1.6 var(--body);color:var(--muted);border-left:3px solid var(--cyan);padding:8px 12px;background:rgba(34,211,238,.06);border-radius:0 8px 8px 0;margin-bottom:16px}
+.drawer .links{display:flex;flex-direction:column;gap:8px}
+.drawer .links a{display:flex;align-items:center;gap:9px;padding:10px 12px;border-radius:9px;border:1px solid var(--line2);background:var(--surface2);color:var(--text);font:600 12.5px var(--body);transition:.15s}
+.drawer .links a:hover{border-color:var(--cyan);color:var(--cyan);transform:translateX(3px)}
+.drawer .links a small{margin-left:auto;color:var(--dim);font:400 10.5px var(--mono)}
+
+/* ---------- projects ---------- */
+.proj{display:grid;grid-template-columns:1fr;gap:20px}
+.pcard{border:1px solid var(--line);border-radius:16px;background:linear-gradient(160deg,rgba(18,28,48,.9),rgba(12,20,36,.9));padding:26px;position:relative;overflow:hidden;transition:.2s}
+.pcard:hover{border-color:var(--line2);transform:translateY(-3px);box-shadow:0 20px 50px rgba(0,0,0,.45)}
+.pcard::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:linear-gradient(90deg,var(--cyan),var(--val),var(--magenta))}
+.pcard.flag::before{background:linear-gradient(90deg,var(--val),var(--cyan),var(--amber))}
+.pcard .ptop{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.pcard h3{font:700 21px var(--disp)}
+.pcard .tag{font:600 9.5px var(--mono);letter-spacing:1.4px;text-transform:uppercase;padding:4px 10px;border-radius:999px;border:1px solid}
+.tag.rel{color:var(--val-hi);border-color:rgba(49,163,84,.5);background:rgba(49,163,84,.1)}
+.tag.done{color:var(--lab-hi);border-color:rgba(161,217,155,.4);background:rgba(161,217,155,.08)}
+.pcard p{color:var(--muted);max-width:92ch}
+.pcard p b{color:var(--text)}
+.pmeta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.chip{font:500 11px var(--mono);padding:5px 11px;border-radius:999px;border:1px solid var(--line2);background:var(--surface2);color:var(--muted)}
+.chip.v{color:var(--val-hi);border-color:rgba(49,163,84,.4)}
+.chip.a{color:var(--amber-hi);border-color:rgba(245,165,36,.4)}
+.chip.c{color:var(--cyan-hi);border-color:rgba(34,211,238,.4)}
+.plinks{display:flex;flex-wrap:wrap;gap:9px}
+
+/* ---------- method ---------- */
+.meth{display:grid;grid-template-columns:.9fr 1.1fr;gap:34px;align-items:start}
+.meth-left{position:sticky;top:calc(var(--nav) + 20px)}
+.steps{display:flex;flex-direction:column;gap:12px;counter-reset:st}
+.step{display:grid;grid-template-columns:44px 1fr;gap:14px;border:1px solid var(--line);border-radius:12px;background:var(--surface2);padding:16px;transition:.2s}
+.step:hover{border-color:var(--cyan);transform:translateX(4px)}
+.step .n{width:44px;height:44px;border-radius:11px;display:flex;align-items:center;justify-content:center;font:700 17px var(--disp);color:#04222b;background:linear-gradient(135deg,var(--cyan),var(--val-hi))}
+.step h4{font:700 15px var(--disp);margin-bottom:4px}
+.step p{color:var(--muted);font-size:13px}
+.gapcard{border:1px dashed rgba(245,165,36,.55);border-radius:14px;background:rgba(245,165,36,.05);padding:20px;margin-top:16px}
+.gapcard h4{font:700 15px var(--disp);color:var(--amber-hi);display:flex;align-items:center;gap:9px;margin-bottom:8px}
+.gapcard ol{margin:10px 0 0 18px;color:var(--muted);font-size:13px;display:flex;flex-direction:column;gap:5px}
+.gapcard ol b{color:var(--text)}
+.gapcard .gid{font:600 11px var(--mono);color:var(--amber)}
+
+/* ---------- journey ---------- */
+.jour{display:grid;grid-template-columns:.8fr 1.2fr;gap:34px;align-items:start}
+.jour-left{position:sticky;top:calc(var(--nav) + 20px)}
+.tl{position:relative;padding-left:26px}
+.tl::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:linear-gradient(180deg,var(--cyan),var(--val),var(--amber),var(--magenta))}
+.tli{position:relative;padding:0 0 26px 18px}
+.tli::before{content:"";position:absolute;left:-24px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--ink);border:3px solid var(--cyan);box-shadow:0 0 10px rgba(34,211,238,.6)}
+.tli:last-child{padding-bottom:0}
+.tli .v{font:700 15px var(--mono);color:var(--cyan-hi)}
+.tli h4{font:700 16px var(--disp);margin:3px 0 5px}
+.tli p{color:var(--muted);font-size:13px;max-width:70ch}
+.tli .date{font:500 10.5px var(--mono);color:var(--dim);letter-spacing:1px}
+
+/* ---------- skills ---------- */
+.skills{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.sk{border:1px solid var(--line);border-radius:14px;background:var(--surface2);padding:20px;transition:.2s}
+.sk:hover{border-color:var(--line2);transform:translateY(-3px)}
+.sk h4{font:700 14px var(--disp);color:var(--cyan-hi);margin-bottom:10px;display:flex;align-items:center;gap:9px}
+.sk ul{list-style:none;display:flex;flex-wrap:wrap;gap:7px}
+.sk li{font:500 11.5px var(--mono);padding:5px 10px;border-radius:8px;border:1px solid var(--line);background:rgba(12,20,36,.7);color:var(--muted)}
+.sk li.hot{color:var(--val-hi);border-color:rgba(49,163,84,.4)}
+
+/* ---------- contact ---------- */
+.contact-card{border:1px solid var(--line2);border-radius:18px;background:linear-gradient(150deg,rgba(24,38,66,.9),rgba(12,20,36,.9));padding:38px;display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.contact-card h2{font:700 clamp(24px,3vw,34px) var(--disp);margin-bottom:10px}
+.contact-card p{color:var(--muted)}
+.clinks{display:flex;flex-direction:column;gap:10px}
+.clink{display:flex;align-items:center;gap:12px;padding:13px 16px;border-radius:11px;border:1px solid var(--line2);background:var(--surface2);color:var(--text);font:600 13px var(--body);transition:.15s;width:100%;text-align:left}
+.clink:hover{border-color:var(--cyan);color:var(--cyan);transform:translateX(3px)}
+.clink small{margin-left:auto;color:var(--dim);font:400 11px var(--mono)}
+footer{border-top:1px solid var(--line);padding:26px 0;color:var(--dim);font:500 11.5px var(--mono)}
+footer .wrap{display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+/* toast */
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);z-index:120;opacity:0;pointer-events:none;padding:10px 18px;border-radius:10px;background:var(--overlay);border:1px solid var(--cyan);color:var(--text);font:600 12.5px var(--body);box-shadow:0 8px 30px rgba(34,211,238,.3);transition:.25s}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+/* reveal */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media (max-width:1080px){.hero-grid{grid-template-columns:1fr}.meth,.jour{grid-template-columns:1fr}.meth-left,.jour-left{position:static}.skills{grid-template-columns:repeat(2,1fr)}.contact-card{grid-template-columns:1fr}}
+@media (max-width:980px){.nav-links,.nav-cta{display:none}.burger{display:flex}.cov{grid-template-columns:1fr}.rail{position:static;max-height:none}.matrix{grid-auto-columns:200px}}
+@media (max-width:640px){.skills{grid-template-columns:1fr}.lrow{grid-template-columns:90px 1fr 90px}.lrow .rl{display:none}.wrap{padding:0 16px}section{padding:56px 0}.contact-card{padding:24px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none}}
+</style>
 </head>
 <body>
-    <div class="container">
-        <!-- Hero Section -->
-        <div class="hero">
-            <h1>Assem8ler</h1>
-            <p class="tagline">Cybersecurity Analyst | SOC & Detection Engineering</p>
-            <div class="cta-buttons">
-                <a href="#projects" class="btn btn-primary">View Projects</a>
-                <a href="#contact" class="btn btn-secondary">Contact Me</a>
-            </div>
-        </div>
+<div class="bg" aria-hidden="true">
+  <div class="bg-grid"></div><div class="bg-aurora bg-a"></div><div class="bg-aurora bg-b"></div><div class="bg-aurora bg-c"></div>
+  <canvas id="sparks"></canvas><div class="bg-grain"></div>
+</div>
 
-        <!-- About Me -->
-        <div class="section">
-            <h2>👋 About Me</h2>
-            <p>I'm a cybersecurity specialist focused on <strong>Security Operations Center (SOC)</strong> operations and <strong>Detection Engineering</strong>. I build practical solutions for threat detection using modern SIEM platforms and industry-standard frameworks.</p>
-            <p>My approach combines offensive security knowledge with defensive operations — understanding how attacks work helps me build better detections.</p>
-            <p><strong>Core Focus Areas:</strong></p>
-            <ul style="margin-left: 20px; color: var(--text-light);">
-                <li>Wazuh SIEM deployment and configuration</li>
-                <li>MITRE ATT&CK framework mapping</li>
-                <li>Purple Team operations</li>
-                <li>Active Directory security</li>
-            </ul>
-        </div>
+<header class="nav">
+  <a class="brand" href="#overview" aria-label="Assem8ler home">
+    <svg width="28" height="28" viewBox="0 0 30 30" fill="none"><path d="M15 2 27 7v8c0 7-5 11-12 13C8 26 3 22 3 15V7l12-5z" stroke="#22d3ee" stroke-width="1.6"/><circle cx="15" cy="14" r="4.5" stroke="#7ce8a4" stroke-width="1.6"/><path d="M15 9.5V5M15 23v-4.5M10.5 14H6M24 14h-4.5" stroke="#31a354" stroke-width="1.4"/></svg>
+    <span><b>ASSEM<em>8</em>LER</b><br><small>security_operations</small></span>
+  </a>
+  <nav class="nav-links" id="navLinks" aria-label="Sections">
+    <a href="#overview" data-t="overview">Overview</a>
+    <a href="#coverage" data-t="coverage">Coverage</a>
+    <a href="#projects" data-t="projects">Projects</a>
+    <a href="#method" data-t="method">Method</a>
+    <a href="#journey" data-t="journey">Journey</a>
+    <a href="#contact" data-t="contact">Contact</a>
+  </nav>
+  <div class="nav-cta">
+    <a class="btn primary" href="https://assem8ler.github.io/mitre-attack-detection-coverage/coverage-explorer.html" target="_blank" rel="noopener">Live map ↗</a>
+  </div>
+  <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span></button>
+</header>
+<div class="mobile" id="mobile">
+  <a href="#overview" data-t="overview">Overview</a>
+  <a href="#coverage" data-t="coverage">Coverage</a>
+  <a href="#projects" data-t="projects">Projects</a>
+  <a href="#method" data-t="method">Method</a>
+  <a href="#journey" data-t="journey">Journey</a>
+  <a href="#contact" data-t="contact">Contact</a>
+  <a href="https://assem8ler.github.io/mitre-attack-detection-coverage/coverage-explorer.html" target="_blank" rel="noopener" style="color:var(--val-hi)">Live coverage map ↗</a>
+</div>
 
-        <!-- Skills -->
-        <div class="section">
-            <h2>🛠️ Skills & Technologies</h2>
-            <div class="skills-grid">
-                <div class="skill-card">
-                    <div class="icon">🛡️</div>
-                    <h3>SIEM & XDR</h3>
-                    <p>Wazuh, OpenSearch / Wazuh Dashboard</p>
-                </div>
-                
-                <div class="skill-card">
-                    <div class="icon">🎯</div>
-                    <h3>Frameworks</h3>
-                    <p>MITRE ATT&CK, Kill Chain, Sigma (learning)</p>
-                </div>
-                
-                <div class="skill-card">
-                    <div class="icon">🖥️</div>
-                    <h3>Operating Systems</h3>
-                    <p>Windows Server, Linux, Kali Linux</p>
-                </div>
-                
-                <div class="skill-card">
-                    <div class="icon">🔧</div>
-                    <h3>Security Tools</h3>
-                    <p>Sysmon, Atomic Red Team, Impacket</p>
-                </div>
-                
-                <div class="skill-card">
-                    <div class="icon">📊</div>
-                    <h3>Analysis</h3>
-                    <p>Log Analysis, Alert Triage, Threat Hunting & IR (learning)</p>
-                </div>
-                
-                <div class="skill-card">
-                    <div class="icon">🔐</div>
-                    <h3>Offensive Security</h3>
-                    <p>AD Attacks (Kerberoasting, PtH), Attack Simulation (Impacket, nmap, netexec)</p>
-                </div>
-            </div>
-        </div>
-
-        <!-- Projects -->
-        <div class="section" id="projects">
-            <h2>🚀 Featured Projects</h2>
-            
-            <div class="project-card">
-                <h3>🎯 MITRE ATT&CK Detection Coverage</h3>
-                <p>Systematic detection engineering: 9 custom Wazuh rules in this project (13 across all labs), 6 techniques validated in an isolated lab (10 cumulative), mapped to MITRE ATT&CK with full alert evidence.</p>
-                <div class="tech-stack">
-                    <span class="tech-tag">Wazuh</span>
-                    <span class="tech-tag">MITRE ATT&CK</span>
-                    <span class="tech-tag">Detection Rules</span>
-                    <span class="tech-tag">Sysmon</span>
-                </div>
-                <a href="https://github.com/Assem8ler/mitre-attack-detection-coverage" class="project-link" target="_blank">View on GitHub →</a>
-            </div>
-
-            <div class="project-card">
-                <h3>🛡️ Active Directory Purple Team Lab</h3>
-                <p>End-to-end Purple Teaming methodology: Red Team executes realistic AD attacks (Kerberoasting, Pass-the-Hash), Blue Team develops custom detection rules in Wazuh SIEM. Full MITRE ATT&CK mapping.</p>
-                <div class="tech-stack">
-                    <span class="tech-tag">Purple Team</span>
-                    <span class="tech-tag">Active Directory</span>
-                    <span class="tech-tag">Wazuh</span>
-                    <span class="tech-tag">Kerberos</span>
-                </div>
-                <a href="https://github.com/Assem8ler/active-directory-purple-team-lab" class="project-link" target="_blank">View on GitHub →</a>
-            </div>
-
-            <div class="project-card">
-                <h3>🏠 Wazuh SIEM Fundamentals</h3>
-                <p>Home SOC lab demonstrating SIEM deployment, endpoint monitoring, and baseline attack detection. Includes port scanning and brute force attack scenarios with custom detection rules.</p>
-                <div class="tech-stack">
-                    <span class="tech-tag">SOC</span>
-                    <span class="tech-tag">Wazuh</span>
-                    <span class="tech-tag">Network Security</span>
-                    <span class="tech-tag">VirtualBox</span>
-                </div>
-                <a href="https://github.com/Assem8ler/wazuh-siem-fundamentals" class="project-link" target="_blank">View on GitHub →</a>
-            </div>
-        </div>
-
-        <!-- Experience/Timeline -->
-        <div class="section">
-            <h2>📈 My Journey</h2>
-            <p><strong>Current Focus:</strong> Building comprehensive detection coverage using MITRE ATT&CK framework and developing advanced Purple Team scenarios.</p>
-            <p><strong>Learning Path:</strong></p>
-            <ul style="margin-left: 20px; color: var(--text-light);">
-                <li>SOC fundamentals and SIEM deployment</li>
-                <li>Active Directory security and attacks</li>
-                <li>Detection engineering and rule development</li>
-                <li>MITRE ATT&CK framework deep dive</li>
-            </ul>
-        </div>
-
-        <!-- Contact -->
-        <div class="section" id="contact">
-            <h2>📫 Get In Touch</h2>
-            <p style="text-align: center; margin-bottom: 20px;">Interested in collaboration or job opportunities? Let's connect!</p>
-            <div class="contact-links">
-                <a href="https://github.com/Assem8ler" target="_blank">GitHub</a>
-                <a href="mailto:your.email@example.com">Email</a>
-            </div>
-        </div>
-
-        <!-- Footer -->
-        <footer>
-            <p>© 2026 Assem8ler | Cybersecurity Analyst | Built with ❤️ and GitHub Pages</p>
-        </footer>
+<main>
+<!-- ============ HERO ============ -->
+<section class="hero" id="overview">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="kicker rv"><i></i> open to SOC / detection engineering roles</span>
+      <h1 class="rv">Detect what <span class="g">actually fires.</span><br>Not what should.</h1>
+      <p class="lede rv">I'm <b>Nikita Gorbonos</b> — SOC analyst &amp; detection engineer. I build isolated home labs, simulate real attacks, and engineer <b>validated</b> Wazuh detections mapped to MITRE ATT&amp;CK. Every rule ships with an attack test, a benign control, and evidence — and every gap is documented, not hidden.</p>
+      <div class="statrow rv">
+        <div class="stat v"><b>8</b><span>validated</span></div>
+        <div class="stat l"><b>5</b><span>AD-lab</span></div>
+        <div class="stat e"><b>2</b><span>engineered</span></div>
+        <div class="stat s"><b>8</b><span>Sigma</span></div>
+        <div class="stat r"><b>5</b><span>releases</span></div>
+      </div>
+      <div class="hero-cta rv">
+        <a class="btn primary" href="https://assem8ler.github.io/mitre-attack-detection-coverage/" target="_blank" rel="noopener">Case study ↗</a>
+        <a class="btn" href="https://github.com/Assem8ler" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn" href="https://www.linkedin.com/in/assem8ler" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn amber" href="#coverage">Explore coverage ↓</a>
+      </div>
     </div>
+    <div class="term rv" aria-label="terminal introduction">
+      <div class="term-bar"><i></i><i></i><i></i><span>nikita@soc-lab: ~</span></div>
+      <div class="term-body" id="termBody"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COVERAGE ============ -->
+<section id="coverage">
+  <div class="wrap">
+    <div class="sec-head rv"><span class="no">01</span><h2>Detection coverage</h2></div>
+    <p class="sec-sub rv"><b>15 techniques</b> across the enterprise matrix. Green = custom rule validated with attack + benign tests; light green = detected in the AD purple-team lab; dashed amber = engineered rule whose validation is blocked by a lab telemetry gap. Steer the matrix with the control rail, click any cell for evidence &amp; links.</p>
+    <div class="cov">
+      <aside class="rail rv" aria-label="Coverage controls">
+        <h3>Search &amp; view</h3>
+        <div class="ctl"><input type="search" id="q" placeholder="Filter id, name, rule…  ( / )" aria-label="search techniques"></div>
+        <div class="ctl"><label for="sort">Sort cells</label><select id="sort"><option value="status">By status</option><option value="id">By technique ID</option><option value="name">By name</option></select></div>
+        <div class="ctl"><label for="view">Layout</label><select id="view"><option value="matrix">Tactic matrix</option><option value="list">Ranked list</option></select></div>
+        <h3>Status filter</h3>
+        <label class="fcheck"><input type="checkbox" id="fVal" checked><i style="background:var(--val)"></i>Validated in this project</label>
+        <label class="fcheck"><input type="checkbox" id="fLab" checked><i style="background:var(--lab)"></i>AD purple-team lab</label>
+        <label class="fcheck"><input type="checkbox" id="fEng" checked><i style="background:var(--amber)"></i>Engineered / lab-blocked</label>
+        <h3>Geometry &amp; overlays</h3>
+        <div class="ctl"><label for="glow">Signal glow <output id="oGlow">60</output></label><input type="range" id="glow" min="0" max="100" step="5" value="60"></div>
+        <div class="ctl"><label for="density">Cell density <output id="oDensity">14</output></label><input type="range" id="density" min="8" max="22" step="1" value="14"></div>
+        <div class="switchrow"><span>Technique IDs</span><label class="switch"><input type="checkbox" id="showIds" checked><span></span></label></div>
+        <div class="switchrow"><span>Wazuh rule IDs</span><label class="switch"><input type="checkbox" id="showRules"><span></span></label></div>
+        <h3>Actions</h3>
+        <button class="btn" id="reset">Reset view</button>
+        <a class="btn primary" href="https://assem8ler.github.io/mitre-attack-detection-coverage/coverage-explorer.html" target="_blank" rel="noopener">Full explorer ↗</a>
+      </aside>
+      <div class="cov-stage rv">
+        <div class="cov-top"><span class="count" id="count"></span></div>
+        <div class="legend">
+          <span class="li"><span class="sw v"></span>Validated — attack + benign</span>
+          <span class="li"><span class="sw l"></span>AD purple-team lab</span>
+          <span class="li"><span class="sw e"></span>Engineered, validation lab-blocked</span>
+        </div>
+        <div class="matrix-wrap" id="wrap"><div class="matrix" id="matrix"></div></div>
+        <div class="listview" id="list" hidden></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROJECTS ============ -->
+<section id="projects">
+  <div class="wrap">
+    <div class="sec-head rv"><span class="no">02</span><h2>Featured projects</h2></div>
+    <p class="sec-sub rv">Three labs, one pipeline: deploy the SIEM, attack the domain, then turn every artifact into a validated, portable detection. <b>18 custom rules across all labs.</b></p>
+    <div class="proj">
+      <article class="pcard flag rv">
+        <div class="ptop"><h3>🎯 MITRE ATT&amp;CK Detection Coverage</h3><span class="tag rel">released v1.4</span></div>
+        <p>Systematic detection engineering: <b>14 custom Wazuh rules</b> in this project, <b>8 techniques validated</b> with attack + benign tests, <b>5 AD-lab detections</b> and <b>2 engineered rules</b> with documented telemetry gaps (15 techniques total), <b>8 portable Sigma twins</b>, live interactive coverage map with Navigator / PNG exports on GitHub Pages.</p>
+        <div class="pmeta"><span class="chip v">8 validated</span><span class="chip v">5 AD-lab</span><span class="chip a">2 engineered</span><span class="chip c">8 Sigma</span><span class="chip">5 releases</span><span class="chip">9 lessons</span></div>
+        <div class="plinks">
+          <a class="btn primary" href="https://assem8ler.github.io/mitre-attack-detection-coverage/" target="_blank" rel="noopener">Case study ↗</a>
+          <a class="btn" href="https://assem8ler.github.io/mitre-attack-detection-coverage/coverage-explorer.html" target="_blank" rel="noopener">Live map ↗</a>
+          <a class="btn" href="https://github.com/Assem8ler/mitre-attack-detection-coverage" target="_blank" rel="noopener">Repo</a>
+        </div>
+      </article>
+      <article class="pcard rv">
+        <div class="ptop"><h3>🛡️ Active Directory Purple Team Lab</h3><span class="tag done">completed</span></div>
+        <p>End-to-end purple teaming on a Windows Server 2022 domain: <b>Kerberoasting</b> (GetUserSPNs, RC4 TGS), <b>credential dumping</b> (secretsdump), <b>Pass-the-Hash</b> (psexec) → custom rules <b>100012</b> (4769 / ticketOptions 0x40810000, level 10) and <b>100031</b> (NTLM type-3 logon, level 12). Validation 4/4 including a benign Kerberos-AES control; chain correlation 4769 → 4624 → 7045.</p>
+        <div class="pmeta"><span class="chip v">2 custom rules</span><span class="chip">4 scenarios</span><span class="chip c">T1558.003</span><span class="chip c">T1550.002</span><span class="chip c">T1087.002</span></div>
+        <div class="plinks"><a class="btn" href="https://github.com/Assem8ler/active-directory-purple-team-lab" target="_blank" rel="noopener">Repo ↗</a></div>
+      </article>
+      <article class="pcard rv">
+        <div class="ptop"><h3>🏠 Wazuh SIEM Fundamentals</h3><span class="tag done">completed</span></div>
+        <p>Home SOC lab: Wazuh deployment, Windows 11 agent, and baseline attack detection. <b>SYN port scan</b> (nmap → WFP 5152 → custom 100001→100002, frequency 10/120s, level 8) and <b>SMB brute force</b> (netexec → 4625 → built-in 18130→40111→18116, level 10). Six hard-won lessons on audit policy, eventchannel vs journal polling, and decoder chains.</p>
+        <div class="pmeta"><span class="chip v">2 custom rules</span><span class="chip">built-in brute chain</span><span class="chip c">T1046</span><span class="chip c">T1110</span><span class="chip">6 lessons</span></div>
+        <div class="plinks"><a class="btn" href="https://github.com/Assem8ler/wazuh-siem-fundamentals" target="_blank" rel="noopener">Repo ↗</a></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ METHOD ============ -->
+<section id="method">
+  <div class="wrap">
+    <div class="sec-head rv"><span class="no">03</span><h2>Method — telemetry first</h2></div>
+    <p class="sec-sub rv">Most detection failures are not rule failures, they are <b>telemetry failures</b>. So every technique starts by proving the event actually reaches the manager — before a single line of rule XML is written.</p>
+    <div class="meth">
+      <div class="meth-left rv">
+        <div class="gapcard">
+          <h4>⚠ Honest findings, not hidden gaps</h4>
+          <p style="color:var(--muted);font-size:13px">Two techniques were fully engineered but could not be validated because the lab agent does not forward the required telemetry. Both are documented end-to-end — the gap itself is a finding.</p>
+          <div style="margin-top:14px">
+            <span class="gid">T1055.001 · rule 100802</span>
+            <ol><li><b>Telemetry check:</b> Sysmon 8/10 present locally after injector run.</li><li><b>Rule engineered:</b> chained to Sysmon ProcessAccess parents.</li><li><b>Gap found:</b> agent never forwards injector-generated 8/10 (archives.json), interactive + SYSTEM.</li><li><b>Outcome:</b> validation lab-blocked; rule + trail retained.</li></ol>
+          </div>
+          <div style="margin-top:14px">
+            <span class="gid">T1059.003 · rule 101001</span>
+            <ol><li><b>Telemetry check:</b> cscript Sysmon-1 logged locally with correct CommandLine.</li><li><b>Rule engineered:</b> cscript/wscript + script extensions.</li><li><b>Gap found:</b> no manager alert for cscript Sysmon-1 / interactive 4688.</li><li><b>Outcome:</b> second instance of the interactive-process gap, documented.</li></ol>
+          </div>
+        </div>
+      </div>
+      <div class="steps rv">
+        <div class="step"><div class="n">1</div><div><h4>Assess</h4><p>Map current detection coverage from previous labs; identify which ATT&amp;CK tactics are blind.</p></div></div>
+        <div class="step"><div class="n">2</div><div><h4>Prioritize</h4><p>Select high-prevalence techniques detectable via Windows / Sysmon telemetry available in the lab.</p></div></div>
+        <div class="step"><div class="n">3</div><div><h4>Engineer</h4><p>Write custom Wazuh rules: correct parents, specific fields, frequency/timeframe where noisy, severity via child-rules.</p></div></div>
+        <div class="step"><div class="n">4</div><div><h4>Validate</h4><p>Run the attack (Atomic Red Team / native tools) AND a benign control. A rule that fires on benign activity is not a detection.</p></div></div>
+        <div class="step"><div class="n">5</div><div><h4>Document &amp; ship</h4><p>Capture alert evidence, write per-technique analysis, emit a Sigma twin, cut a release, update the live coverage map.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ JOURNEY ============ -->
+<section id="journey">
+  <div class="wrap">
+    <div class="sec-head rv"><span class="no">04</span><h2>Release journey</h2></div>
+    <p class="sec-sub rv">Five releases, each shipping rules, evidence, Sigma twins and an honest coverage statement.</p>
+    <div class="jour">
+      <div class="jour-left rv">
+        <div class="term" style="box-shadow:none">
+          <div class="term-bar"><i></i><i></i><i></i><span>git log --oneline</span></div>
+          <div class="term-body" style="min-height:0">
+            <div><span class="k">v1.4</span> <span class="cmd">coverage closure + explorer rebuild</span></div>
+            <div><span class="k">v1.3</span> <span class="cmd">T1027.002 validated (8)</span></div>
+            <div><span class="k">v1.2</span> <span class="cmd">T1055.001 engineered + gap trail</span></div>
+            <div><span class="k">v1.1</span> <span class="cmd">T1078.003 validated (7)</span></div>
+            <div><span class="k">v1.0</span> <span class="cmd">baseline coverage map</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="tl rv">
+        <div class="tli"><span class="v">v1.0.0</span><h4>Initial coverage map</h4><p>First validated custom rules, Navigator layer and Sigma twins; baseline coverage established.</p></div>
+        <div class="tli"><span class="v">v1.1.0</span><h4>T1078.003 validated</h4><p>Local-account creation + admin-group addition validated (7 techniques); lessons-learned section introduced.</p></div>
+        <div class="tli"><span class="v">v1.2.0</span><h4>T1055.001 engineered</h4><p>Rule 100802 engineered; Sysmon 8/10 forwarding gap investigated and documented with archives evidence.</p></div>
+        <div class="tli"><span class="v">v1.3.0</span><h4>T1027.002 validated</h4><p>Software-packing arguments rule 100901 validated with benign control (8 techniques); Sigma twin shipped.</p></div>
+        <div class="tli"><span class="v">v1.4.0</span><h4>T1059.003 engineered + closure</h4><p>Rule 101001 engineered; interactive-process gap documented; explorer rebuilt with controls and exports; full project closure.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SKILLS ============ -->
+<section id="skills">
+  <div class="wrap">
+    <div class="sec-head rv"><span class="no">05</span><h2>Skills &amp; stack</h2></div>
+    <p class="sec-sub rv">Evidence-backed: every item below is exercised in a repo with alert evidence, not just listed.</p>
+    <div class="skills">
+      <div class="sk rv"><h4>🛡 SIEM / XDR</h4><ul><li class="hot">Wazuh 4.14.7</li><li>OpenSearch / Dashboard</li><li>custom rules XML</li><li>decoders &amp; chains</li><li>agent tuning</li></ul></div>
+      <div class="sk rv"><h4>🎯 Frameworks</h4><ul><li class="hot">MITRE ATT&amp;CK</li><li class="hot">Sigma (8 shipped)</li><li>ATT&amp;CK Navigator</li><li>Kill Chain</li><li>Atomic Red Team</li></ul></div>
+      <div class="sk rv"><h4>🖥 Operating systems</h4><ul><li>Windows Server 2022</li><li>Windows 10/11</li><li>Amazon Linux 2023</li><li>Kali Linux</li><li>Sysmon</li></ul></div>
+      <div class="sk rv"><h4>🔓 Offensive</h4><ul><li>Impacket</li><li>Kerberoasting / PtH</li><li>nmap / netexec</li><li>secretsdump / psexec</li><li>attack simulation</li></ul></div>
+      <div class="sk rv"><h4>📊 Analysis</h4><ul><li>log analysis</li><li>alert triage</li><li>chain correlation</li><li>benign controls</li><li>threat hunting (learning)</li></ul></div>
+      <div class="sk rv"><h4>⌨ Scripting</h4><ul><li>PowerShell</li><li>Bash</li><li>Python (lab tooling)</li><li>GitHub Pages / JS</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section id="contact">
+  <div class="wrap">
+    <div class="contact-card rv">
+      <div>
+        <h2>Let's build detections that fire.</h2>
+        <p>Open to <b style="color:var(--text)">SOC Analyst / Detection Engineer</b> positions — on-site, hybrid or remote. Based in Vladivostok, Russia; comfortable across time zones. Reach out and I'll walk you through any rule, any gap, any release.</p>
+      </div>
+      <div class="clinks">
+        <button class="clink" id="copyEmail">📧 assembler998@gmail.com <small>click to copy</small></button>
+        <a class="clink" href="https://github.com/Assem8ler" target="_blank" rel="noopener"> GitHub / Assem8ler <small>repos + evidence</small></a>
+        <a class="clink" href="https://www.linkedin.com/in/assem8ler" target="_blank" rel="noopener">💼 LinkedIn / assem8ler <small>connect</small></a>
+        <a class="clink" href="https://assem8ler.github.io/mitre-attack-detection-coverage/" target="_blank" rel="noopener">🗺 Live coverage case study <small>interactive</small></a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Assem8ler · Nikita Gorbonos · SOC / Detection Engineering</span>
+    <span>built with evidence, not adjectives · GitHub Pages</span>
+  </div>
+</footer>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Technique details"></aside>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+"use strict";
+/* ---------- data ---------- */
+var TACTICS=[
+ {key:"initial",name:"Initial Access"},{key:"exec",name:"Execution"},{key:"persist",name:"Persistence"},
+ {key:"privesc",name:"Privilege Escalation"},{key:"stealth",name:"Defense Evasion"},{key:"impair",name:"Defense Impairment"},
+ {key:"cred",name:"Credential Access"},{key:"disc",name:"Discovery"},{key:"lateral",name:"Lateral Movement"}
+];
+var TECH=[
+ {id:"T1070.001",name:"Indicator Removal: Clear Windows Event Logs",t:["impair"],s:"validated",rules:"100101 / 100102",ev:"Security 1102 / 104",benign:"normal activity, no log clear",note:"Validated: log-clearing events fire; benign control silent.",sigma:"win_security_clear_windows_event_logs.yml"},
+ {id:"T1059.001",name:"Command and Scripting Interpreter: PowerShell",t:["exec"],s:"validated",rules:"100201 / 100202",ev:"PowerShell 4104 script-block",benign:"legitimate script",note:"Validated: script-block logging catches encoded / download cradles.",sigma:"win_powershell_suspicious_scriptblock.yml"},
+ {id:"T1053.005",name:"Scheduled Task/Job: Scheduled Task",t:["exec","persist","privesc"],s:"validated",rules:"100301 → 100302",ev:"Security 4698",benign:"schtasks /query",note:"Validated: task-creation chain; query-only benign control silent.",sigma:"win_scheduled_task_creation_suspicious.yml"},
+ {id:"T1547.001",name:"Boot or Logon Autostart: Registry Run Keys",t:["persist","privesc"],s:"validated",rules:"100401",ev:"Sysmon 13 (child 91844)",benign:"reg query",note:"Validated: Run-key write child of built-in 91844.",sigma:"win_registry_run_key_write.yml"},
+ {id:"T1003.001",name:"OS Credential Dumping: LSASS Memory",t:["cred"],s:"validated",rules:"100501",ev:"Sysmon 10 ProcessAccess (child 91815)",benign:"normal process access",note:"Validated: comsvcs MiniDump access to LSASS.",sigma:"win_lsass_memory_comsvcs_dump.yml"},
+ {id:"T1021.002",name:"Remote Services: SMB/Windows Admin Shares",t:["lateral"],s:"validated",rules:"100601",ev:"Sysmon 1 / 4688 (child 67017)",benign:"legitimate share access",note:"Validated: admin-share remote access.",sigma:"win_admin_share_remote_access.yml"},
+ {id:"T1078.003",name:"Valid Accounts: Local Accounts",t:["initial","persist","privesc","stealth"],s:"validated",rules:"100701 / 100702",ev:"Security 4720 + 4732",benign:"net user (list only)",note:"Validated: local account creation + admin-group addition; audit had to be enabled first.",sigma:"win_local_account_admin_add.yml"},
+ {id:"T1027.002",name:"Obfuscated Files or Information: Software Packing",t:["stealth"],s:"validated",rules:"100901",ev:"Sysmon 1 ProcessCreate",benign:"upx -d / normal exe",note:"Validated: packing arguments in process command line.",sigma:"win_software_packing_arguments.yml"},
+ {id:"T1558.003",name:"Steal or Forge Kerberos Tickets: Kerberoasting",t:["cred"],s:"lab",rules:"100012",ev:"Security 4769, ticketOptions 0x40810000",benign:"Kerberos AES 0x40810010",note:"AD lab: RC4 TGS request for svc_backup; AES benign control silent.",sigma:null},
+ {id:"T1550.002",name:"Use Alternate Authentication Material: Pass the Hash",t:["lateral","stealth"],s:"lab",rules:"100031",ev:"Security 4624 type 3 NTLM",benign:"normal Kerberos logon",note:"AD lab: child of 92652 elevated to level 12 on NTLM remote logon.",sigma:null},
+ {id:"T1046",name:"Network Service Discovery",t:["disc"],s:"lab",rules:"100001 → 100002",ev:"WFP Security 5152",benign:"normal traffic",note:"Fundamentals: frequency rule 10+ drops / 120s → level 8 scan verdict.",sigma:null},
+ {id:"T1110.001",name:"Brute Force: Password Guessing",t:["cred"],s:"lab",rules:"18130 → 40111 → 18116",ev:"Security 4625",benign:"single successful logon",note:"Fundamentals: built-in per-failure → frequency → lockout chain.",sigma:null},
+ {id:"T1087.002",name:"Account Discovery: Domain Account",t:["disc"],s:"lab",rules:"92031 / 92033",ev:"Sysmon (net user /domain)",benign:"local net user",note:"AD lab: built-in Sysmon discovery rules.",sigma:null},
+ {id:"T1055.001",name:"Process Injection: DLL Injection",t:["privesc","stealth"],s:"engineered",rules:"100802",ev:"Sysmon 8 / 10 (local only)",benign:"n/a — lab-blocked",note:"Engineered; agent never forwards injector-generated 8/10 (archives.json evidence).",sigma:null},
+ {id:"T1059.003",name:"Command and Scripting Interpreter: Windows Script Host",t:["exec"],s:"engineered",rules:"101001",ev:"cscript Sysmon-1 (local only)",benign:"n/a — lab-blocked",note:"Engineered; interactive cscript Sysmon-1 / 4688 silent at manager.",sigma:null}
+];
+var STATUS={validated:{label:"Validated",glyph:"V",color:"#31a354",hi:"#7ce8a4"},lab:{label:"AD lab",glyph:"L",color:"#a1d99b",hi:"#d6f5c9"},engineered:{label:"Engineered",glyph:"E",color:"#f5a524",hi:"#ffd58a"}};
+var REPO="https://github.com/Assem8ler/mitre-attack-detection-coverage/blob/main/";
+var DEFAULTS={q:"",sort:"status",view:"matrix",f:{validated:true,lab:true,engineered:true},glow:60,density:14,showIds:true,showRules:false};
+var state=JSON.parse(JSON.stringify(DEFAULTS));
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+
+/* ---------- coverage render ---------- */
+function filtered(){
+  var q=state.q.trim().toLowerCase();
+  var arr=TECH.filter(function(t){return state.f[t.s];});
+  if(q)arr=arr.filter(function(t){return (t.id+" "+t.name+" "+t.rules).toLowerCase().indexOf(q)>=0;});
+  var rank={validated:0,lab:1,engineered:2};
+  arr.sort(function(a,b){
+    if(state.sort==="id")return a.id.localeCompare(b.id);
+    if(state.sort==="name")return a.name.localeCompare(b.name);
+    return rank[a.s]-rank[b.s]||a.id.localeCompare(b.id);
+  });
+  return arr;
+}
+function cellHTML(t){
+  var st=STATUS[t.s];
+  return '<button class="cell '+t.s+'" data-id="'+t.id+'">'
+    +'<span class="row1"><span class="glyph">'+st.glyph+'</span>'+(state.showIds?'<span class="tid">'+t.id+'</span>':'')+'</span>'
+    +'<span class="tname">'+esc(t.name)+'</span>'
+    +(state.showRules?'<span class="trules">rule '+esc(t.rules)+'</span>':'')
+    +'<span class="bar"><i style="width:'+(t.s==="engineered"?35:100)+'%;background:'+st.hi+'"></i></span></button>';
+}
+function renderCoverage(){
+  document.documentElement.style.setProperty("--glow",(state.glow/100).toFixed(2));
+  document.documentElement.style.setProperty("--pad",state.density+"px");
+  document.documentElement.style.setProperty("--gap",Math.max(5,Math.round(state.density/2))+"px");
+  var arr=filtered();
+  $("count").textContent=arr.length+" of "+TECH.length+" techniques shown";
+  var matrix=$("matrix"),list=$("list");
+  if(state.view==="matrix"){
+    list.hidden=true;$("wrap").hidden=false;
+    var cols=TACTICS.map(function(tc){return {tc:tc,items:arr.filter(function(t){return t.t.indexOf(tc.key)>=0;})};}).filter(function(c){return c.items.length;});
+    matrix.innerHTML=cols.length?cols.map(function(c){
+      return '<div class="col"><div class="col-h"><span>'+esc(c.tc.name)+'</span><b>'+c.items.length+'</b></div>'+c.items.map(cellHTML).join("")+'</div>';
+    }).join(""):'<div class="empty">nothing matches the current filter</div>';
+  }else{
+    $("wrap").hidden=true;list.hidden=false;
+    list.innerHTML=arr.length?arr.map(function(t){var st=STATUS[t.s];
+      return '<button class="lrow" data-id="'+t.id+'"><span class="tid" style="color:'+st.hi+'">'+t.id+'</span><span class="nm">'+esc(t.name)+'</span><span class="st" style="color:'+st.hi+'">'+st.glyph+' · '+st.label+'</span><span class="rl">'+esc(t.rules)+'</span></button>';
+    }).join(""):'<div class="empty">nothing matches the current filter</div>';
+  }
+}
+function syncControls(){
+  $("q").value=state.q;$("sort").value=state.sort;$("view").value=state.view;
+  $("fVal").checked=state.f.validated;$("fLab").checked=state.f.lab;$("fEng").checked=state.f.engineered;
+  $("glow").value=state.glow;$("oGlow").textContent=state.glow;
+  $("density").value=state.density;$("oDensity").textContent=state.density;
+  $("showIds").checked=state.showIds;$("showRules").checked=state.showRules;
+}
+/* drawer */
+function openDrawer(id){
+  var t=null;for(var i=0;i<TECH.length;i++)if(TECH[i].id===id)t=TECH[i];
+  if(!t)return;
+  var st=STATUS[t.s];
+  var links='<a href="https://attack.mitre.org/techniques/'+t.id.replace(".","/")+'/" target="_blank" rel="noopener">↗ ATT&amp;CK technique page<small>mitre.org</small></a>'
+    +'<a href="'+REPO+'documentation/'+t.id+'.md" target="_blank" rel="noopener">▤ Validation documentation<small>'+t.id+'.md</small></a>';
+  if(t.sigma)links+='<a href="'+REPO+'sigma/'+t.sigma+'" target="_blank" rel="noopener">Σ Portable Sigma rule<small>'+t.sigma+'</small></a>';
+  $("drawer").innerHTML='<button class="x" id="dx" aria-label="close">✕</button>'
+    +'<div class="did">'+t.id+'</div><h3>'+esc(t.name)+'</h3>'
+    +'<span class="badge" style="color:'+st.hi+';border-color:'+st.color+';background:'+st.color+'22">'+st.glyph+' · '+st.label+'</span>'
+    +'<dl class="kv"><dt>Wazuh rules</dt><dd class="mono">'+esc(t.rules)+'</dd><dt>Telemetry</dt><dd>'+esc(t.ev)+'</dd><dt>Benign control</dt><dd>'+esc(t.benign)+'</dd><dt>Tactics</dt><dd>'+t.t.map(function(k){for(var j=0;j<TACTICS.length;j++)if(TACTICS[j].key===k)return TACTICS[j].name;return k;}).join(", ")+'</dd></dl>'
+    +'<p class="cmt">'+esc(t.note)+'</p><div class="links">'+links+'</div>';
+  $("drawer").classList.add("on");$("scrim").classList.add("on");
+  $("dx").onclick=closeDrawer;
+}
+function closeDrawer(){$("drawer").classList.remove("on");$("scrim").classList.remove("on");}
+$("scrim").addEventListener("click",closeDrawer);
+document.addEventListener("keydown",function(e){
+  if(e.key==="Escape")closeDrawer();
+  if(e.key==="/"&&document.activeElement!==$("q")){e.preventDefault();$("q").focus();}
+});
+$("matrix").addEventListener("click",function(e){var c=e.target.closest(".cell[data-id]");if(c)openDrawer(c.dataset.id);});
+$("list").addEventListener("click",function(e){var r=e.target.closest(".lrow[data-id]");if(r)openDrawer(r.dataset.id);});
+/* controls wiring */
+$("q").addEventListener("input",function(e){state.q=e.target.value;renderCoverage();});
+$("sort").addEventListener("change",function(e){state.sort=e.target.value;renderCoverage();});
+$("view").addEventListener("change",function(e){state.view=e.target.value;renderCoverage();});
+[["fVal","validated"],["fLab","lab"],["fEng","engineered"]].forEach(function(p){$(p[0]).addEventListener("change",function(e){state.f[p[1]]=e.target.checked;renderCoverage();});});
+$("glow").addEventListener("input",function(e){state.glow=+e.target.value;$("oGlow").textContent=e.target.value;renderCoverage();});
+$("density").addEventListener("input",function(e){state.density=+e.target.value;$("oDensity").textContent=e.target.value;renderCoverage();});
+$("showIds").addEventListener("change",function(e){state.showIds=e.target.checked;renderCoverage();});
+$("showRules").addEventListener("change",function(e){state.showRules=e.target.checked;renderCoverage();});
+$("reset").addEventListener("click",function(){state=JSON.parse(JSON.stringify(DEFAULTS));syncControls();renderCoverage();toast("View reset to defaults");});
+
+/* ---------- toast ---------- */
+var toastTimer=null;
+function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("on");clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("on");},2200);}
+/* copy email */
+$("copyEmail").addEventListener("click",function(){
+  var email="assembler998@gmail.com";
+  function done(){toast("Email copied: "+email);}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(email).then(done).catch(function(){fallback();});}
+  else fallback();
+  function fallback(){var ta=document.createElement("textarea");ta.value=email;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");done();}catch(e){toast(email);}ta.remove();}
+});
+
+/* ---------- nav / scrollspy / mobile ---------- */
+var burger=$("burger"),mobile=$("mobile");
+burger.addEventListener("click",function(){var on=mobile.classList.toggle("on");burger.setAttribute("aria-expanded",on?"true":"false");});
+mobile.addEventListener("click",function(e){if(e.target.tagName==="A"){mobile.classList.remove("on");burger.setAttribute("aria-expanded","false");}});
+var secIds=["overview","coverage","projects","method","journey","contact"];
+function spy(){
+  var y=window.scrollY+90,cur=secIds[0];
+  for(var i=0;i<secIds.length;i++){var el=$(secIds[i]);if(el&&el.offsetTop<=y)cur=secIds[i];}
+  document.querySelectorAll("[data-t]").forEach(function(a){a.classList.toggle("on",a.dataset.t===cur);});
+}
+window.addEventListener("scroll",spy,{passive:true});
+
+/* ---------- reveal ---------- */
+var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target);}});},{threshold:.12});
+document.querySelectorAll(".rv").forEach(function(el){io.observe(el);});
+
+/* ---------- terminal typing ---------- */
+var TERM_LINES=[
+ '<span class="p">&gt;</span> <span class="cmd">whoami</span>',
+ '<span class="k">[+] Name:</span>     Nikita Gorbonos (Assem8ler)',
+ '<span class="k">[+] Role:</span>     SOC Analyst / Detection Engineer',
+ '<span class="k">[+] Focus:</span>    SIEM engineering, AD security, detection rules',
+ '<span class="k">[+] Location:</span> Vladivostok, Russia · remote-friendly',
+ '<span class="k">[+] Status:</span>   <span class="w">open to SOC / Detection Engineering roles</span>',
+ '',
+ '<span class="p">&gt;</span> <span class="cmd">cat coverage.txt</span>',
+ '<span class="k">[+] Validated:</span> 8 techniques (attack + benign)',
+ '<span class="k">[+] AD-lab:</span>    5 detections (Kerberoast, PtH, scan, brute, discovery)',
+ '<span class="k">[+] Engineered:</span>2 rules, telemetry gap documented',
+ '<span class="k">[+] Sigma:</span>     8 portable twins · <span class="k">Releases:</span> v1.0 → v1.4',
+ '',
+ '<span class="p">&gt;</span> <span class="cmd">./open_live_map.sh</span> <span class="cursor"></span>'
+];
+(function(){
+  var body=$("termBody"),i=0;
+  var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(reduce){body.innerHTML=TERM_LINES.join("<br>");return;}
+  function next(){
+    if(i>=TERM_LINES.length)return;
+    body.innerHTML=TERM_LINES.slice(0,i+1).join("<br>");
+    i++;setTimeout(next,i===1?300:140);
+  }
+  setTimeout(next,500);
+})();
+
+/* ---------- drifting sparks canvas ---------- */
+(function(){
+  var cv=$("sparks");if(!cv||!cv.getContext)return;
+  var ctx=cv.getContext("2d"),W=0,H=0,parts=[],raf=null;
+  var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function size(){var d=Math.min(window.devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0);}
+  function seed(){parts=[];var n=Math.min(70,Math.floor(W/22));for(var i=0;i<n;i++)parts.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.6+.4,vx:(Math.random()-.5)*.18,vy:(Math.random()-.5)*.14,hue:[187,142,42,285][i%4],a:Math.random()*.4+.12});}
+  function tick(){
+    ctx.clearRect(0,0,W,H);
+    for(var i=0;i<parts.length;i++){var p=parts[i];p.x+=p.vx;p.y+=p.vy;
+      if(p.x<-4)p.x=W+4;if(p.x>W+4)p.x=-4;if(p.y<-4)p.y=H+4;if(p.y>H+4)p.y=-4;
+      ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,6.283);ctx.fillStyle="hsla("+p.hue+",85%,65%,"+p.a+")";ctx.fill();}
+    raf=requestAnimationFrame(tick);
+  }
+  size();seed();
+  if(!reduce)tick();else{ctx.clearRect(0,0,W,H);for(var i=0;i<parts.length;i++){var p=parts[i];ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,6.283);ctx.fillStyle="hsla("+p.hue+",85%,65%,"+p.a+")";ctx.fill();}}
+  var rt=null;window.addEventListener("resize",function(){clearTimeout(rt);rt=setTimeout(function(){size();seed();if(reduce){ctx.clearRect(0,0,W,H);for(var i=0;i<parts.length;i++){var p=parts[i];ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,6.283);ctx.fillStyle="hsla("+p.hue+",85%,65%,"+p.a+")";ctx.fill();}}},150);});
+  document.addEventListener("visibilitychange",function(){if(reduce)return;if(document.hidden){if(raf)cancelAnimationFrame(raf);raf=null;}else if(!raf)tick();});
+})();
+
+/* ---------- init ---------- */
+syncControls();renderCoverage();spy();
+</script>
 </body>
 </html>
